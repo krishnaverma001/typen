@@ -54,23 +54,40 @@ python manage.py migrate
 python manage.py runserver
 ```
 
+Since your application requires `SECRET_KEY`, the README should include the `.env` setup and use `--env-file .env` when starting the container. Also, use HTTP rather than HTTPS.
+
+Replace your existing section with this:
+
 ## Docker Deployment
 
 Typen uses Docker for containerized deployment with Python 3.6 and Gunicorn.
 
+### Prerequisites
+
+- Docker installed and running.
+- A `.env` file in the project root containing the required environment variables.
+
+Create a `.env` file:
+
+```
+SECRET_KEY=your_actual_django_secret_key
+```
+
+Keep this file private and never commit it to Git.
+
 ### Build Docker Image
 
-```bash
-# Build the image
+```
 docker build -t typen .
 ```
 
 ### Run Container
 
-```bash
+```
 docker run -d \
   --name typen-app \
   -p 7860:7860 \
+  --env-file .env \
   typen
 ```
 
@@ -78,13 +95,16 @@ docker run -d \
 
 Once the container is running, visit:
 
-https://localhost:7860
+[http://localhost:7860](http://localhost:7860)
 
 ### Container Management
 
-```bash
+```
 # View running containers
 docker ps
+
+# View all containers
+docker ps -a
 
 # View application logs
 docker logs -f typen-app
@@ -94,17 +114,31 @@ docker stop typen-app
 
 # Restart container
 docker restart typen-app
+
+# Remove container
+docker rm -f typen-app
 ```
 
 ### Rebuild After Changes
 
-```bash
+After making changes to your application, rebuild and restart the container:
+
+```
+# Remove the existing container
 docker rm -f typen-app
+
+# Rebuild the image
 docker build -t typen .
-docker run -d --name typen-app -p 7860:7860 typen
+
+# Start a new container
+docker run -d \
+  --name typen-app \
+  -p 7860:7860 \
+  --env-file .env \
+  typen
 ```
 
-**Note:** The Docker image uses the `linux/amd64` platform to maintain compatibility with the legacy Python 3.6 environment.
+**Important:** Add `.env` to your `.gitignore`. This ensures your Django secret key isn't accidentally pushed to GitHub.
 
 ## Structure
 

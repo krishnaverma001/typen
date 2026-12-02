@@ -10,6 +10,10 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
 
+    environment:
+      name: production
+      url: https://krishnaverma01-typen.hf.space
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

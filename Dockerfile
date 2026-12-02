@@ -32,4 +32,6 @@ EXPOSE 7860
 
 ENV PYTHONWARNINGS="ignore::FutureWarning"
 
-CMD ["sh", "-c", "python manage.py migrate && python manage.py collectstatic --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:7860 --workers 1 --timeout 300 --preload"]
+CMD ["sh", "-c", "python manage.py migrate && python manage.py collectstatic \
+    --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:7860 \
+    --workers 1 --timeout 300 --preload"]
