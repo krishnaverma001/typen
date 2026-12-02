@@ -17,7 +17,10 @@ jobs:
           lfs: true
 
       - name: Prepare Hugging Face README
-        run: cp README_HF.md README.md
+        run: |
+          cp README_HF.md README.md
+          echo "===== Generated README ====="
+          head -15 README.md
 
       - name: Push to Hugging Face
         env:
