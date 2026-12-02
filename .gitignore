@@ -9,3 +9,4 @@ staticfiles/
 logs/
 /writing/ml/logs/
 .DS_Store
+writing/ml/data/raw/*

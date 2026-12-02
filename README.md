@@ -1,12 +1,4 @@
 ---
-title: Typen
-emoji: ✍️
-colorFrom: blue
-colorTo: purple
-sdk: docker
-pinned: false
----
-
 # Typen - Handwriting Generation Platform
 
 Transform text into beautifully handwritten documents using transformers.
@@ -61,6 +53,58 @@ python manage.py migrate
 # Start the development server
 python manage.py runserver
 ```
+
+## Docker Deployment
+
+Typen uses Docker for containerized deployment with Python 3.6 and Gunicorn.
+
+### Build Docker Image
+
+```bash
+# Build the image
+docker build -t typen .
+```
+
+### Run Container
+
+```bash
+docker run -d \
+  --name typen-app \
+  -p 7860:7860 \
+  typen
+```
+
+### Access Application
+
+Once the container is running, visit:
+
+https://localhost:7860
+
+### Container Management
+
+```bash
+# View running containers
+docker ps
+
+# View application logs
+docker logs -f typen-app
+
+# Stop container
+docker stop typen-app
+
+# Restart container
+docker restart typen-app
+```
+
+### Rebuild After Changes
+
+```bash
+docker rm -f typen-app
+docker build -t typen .
+docker run -d --name typen-app -p 7860:7860 typen
+```
+
+**Note:** The Docker image uses the `linux/amd64` platform to maintain compatibility with the legacy Python 3.6 environment.
 
 ## Structure
 
