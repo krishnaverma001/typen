@@ -17,7 +17,7 @@ from django.shortcuts import render
 from django.views.decorators.csrf import csrf_exempt
 
 from .models import UserImage, UsageStats, Generation
-from .ml.generator import HANDWRITING_GENERATOR
+from .ml.generator import get_generator
 
 # Configure logger for this module
 logger = logging.getLogger(__name__)
@@ -65,7 +65,7 @@ def generate(request):
         with tempfile.TemporaryDirectory() as tmp_dir:
             logger.info(f"Temp output dir: {tmp_dir}")
 
-            result = HANDWRITING_GENERATOR.generate_handwritten_pages(
+            result = get_generator().generate_handwritten_pages(
                 text=text,
                 output_dir=tmp_dir,
                 font_size_factor=0.9,

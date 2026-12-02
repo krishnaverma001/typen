@@ -613,4 +613,12 @@ def generate_handwritten_document(text, output_dir="img/temp", **kwargs):
     )
 
 
-HANDWRITING_GENERATOR = HandwritingGenerator()
+HANDWRITING_GENERATOR = None
+
+def get_generator():
+    global HANDWRITING_GENERATOR
+
+    if HANDWRITING_GENERATOR is None:
+        HANDWRITING_GENERATOR = HandwritingGenerator()
+
+    return HANDWRITING_GENERATOR
